@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>LGS Programım</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png">
+<link rel="apple-touch-icon" href="ikon/ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  .ekran[hidden], [hidden] { display: none !important; }
+  .ekran { padding-bottom: 96px; }
+</style>
+</head>
+<body>
+<main class="uygulama">
+
+  <!-- KURULUM -->
+  <section class="ekran" data-ekran="kurulum" hidden>
+    <div class="sihirbaz">
+      <div class="sihirbaz-ust">
+        <div class="adim-gostergesi" id="adimGostergesi"></div>
+      </div>
+
+      <div class="adim" data-adim="0">
+        <h2>Merhaba 👋</h2>
+        <p>LGS'ye kadar her gününü senin için planlayalım. Önce seni tanıyalım.</p>
+        <div class="form-grup">
+          <label for="kAd">Adın</label>
+          <input class="girdi" id="kAd" autocomplete="given-name" placeholder="Örn. Elif">
+        </div>
+      </div>
+
+      <div class="adim" data-adim="1">
+        <h2>Ne zaman çalışırsın?</h2>
+        <p>Çalışabildiğin günleri seç. Gerçekçi ol, istikrar her şeyden önemli.</p>
+        <div class="form-grup"><label>Günler</label><div id="kGunler" class="buton-satiri"></div></div>
+        <div class="form-grup">
+          <label for="kHaftaIci">Hafta içi günlük süre <span class="sure-deger" id="kHaftaIciDeger"></span></label>
+          <input type="range" id="kHaftaIci" min="30" max="360" step="15">
+        </div>
+        <div class="form-grup">
+          <label for="kHaftaSonu">Hafta sonu günlük süre <span class="sure-deger" id="kHaftaSonuDeger"></span></label>
+          <input type="range" id="kHaftaSonu" min="30" max="360" step="15">
+        </div>
+        <div class="net-izgara">
+          <div class="form-grup"><label for="kSaatHi">Hafta içi başlama saatin</label><input class="girdi" type="time" id="kSaatHi" value="16:30"></div>
+          <div class="form-grup"><label for="kSaatHs">Hafta sonu başlama saatin</label><input class="girdi" type="time" id="kSaatHs" value="10:00"></div>
+        </div>
+      </div>
+
+      <div class="adim" data-adim="2">
+        <h2>Derslerde durumun</h2>
+        <p>Zayıf olduğun derslere daha çok zaman ayıracağız.</p>
+        <div class="segment-grubu" id="kYontem">
+          <button type="button" class="segment secili" data-yontem="seviye">Seviyemi seçeyim</button>
+          <button type="button" class="segment" data-yontem="net">Deneme netlerimi gireyim</button>
+        </div>
+        <div id="kSeviyeler"></div>
+        <div id="kNetler" class="net-izgara" hidden></div>
+      </div>
+
+      <div class="adim" data-adim="3">
+        <h2>Son birkaç soru</h2>
+        <div class="form-grup">
+          <label>Okulda henüz işlenmemiş konuları önden çalışmak ister misin?</label>
+          <div class="segment-grubu" id="kOnden">
+            <button type="button" class="segment secili" data-deger="0">Okulla birlikte gideyim</button>
+            <button type="button" class="segment" data-deger="1">Önden gideyim</button>
+          </div>
+        </div>
+        <div class="form-grup">
+          <label>Çok iyi bildiğin konular <small>(bunlara sadece tekrar koyarız)</small></label>
+          <div id="kKonular" class="konu-listesi"></div>
+        </div>
+      </div>
+
+      <div class="buton-satiri">
+        <button type="button" class="btn btn-ikincil" id="kGeri">Geri</button>
+        <button type="button" class="btn btn-birincil" id="kIleri">Devam</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUGÜN -->
+  <section class="ekran" data-ekran="bugun" hidden>
+    <header class="ust-baslik">
+      <div>
+        <div class="selam" id="bSelam"></div>
+        <div class="tarih" id="bTarih"></div>
+      </div>
+      <div class="ilerleme-halkasi" id="bHalka"></div>
+    </header>
+    <div class="kart geri-sayim">
+      <strong id="bKalan"></strong>
+      <span id="bSinav"></span>
+    </div>
+    <p class="alt-not" id="bMotivasyon"></p>
+    <div class="gorev-listesi" id="bGorevler"></div>
+    <div class="kart pomodoro-karti" id="bPomodoro">
+      <div>
+        <strong>Odak sayacı</strong>
+        <div class="zamanlayici" id="pSure">25:00</div>
+        <span class="alt-not" id="pDurum">25 dk çalış · 5 dk mola</span>
+      </div>
+      <div class="buton-satiri">
+        <button type="button" class="btn btn-birincil btn-kucuk" id="pBaslat">Başlat</button>
+        <button type="button" class="btn btn-ikincil btn-kucuk" id="pSifirla">Sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKVİM -->
+  <section class="ekran" data-ekran="takvim" hidden>
+    <div class="takvim-ust bolum-basligi">
+      <div><h1>Takvim</h1><p id="tOzet"></p></div>
+      <button type="button" class="btn btn-ikincil btn-kucuk" id="tYenidenHesapla">Bugünden yeniden hesapla</button>
+    </div>
+    <div id="tHaftalar"></div>
+  </section>
+
+  <!-- İLERLEME -->
+  <section class="ekran" data-ekran="ilerleme" hidden>
+    <div class="bolum-basligi"><h1>İlerleme</h1><p>Emeğin burada birikiyor.</p></div>
+    <div class="istatistik-izgara" id="iIstatistik"></div>
+    <div class="kart">
+      <h2>Deneme netlerin</h2>
+      <canvas class="deneme-grafigi" id="iGrafik" height="220"></canvas>
+      <p class="alt-not" id="iGrafikNot"></p>
+    </div>
+    <div id="iDersler"></div>
+  </section>
+
+  <!-- DENEME -->
+  <section class="ekran" data-ekran="deneme" hidden>
+    <div class="bolum-basligi"><h1>Deneme ekle</h1><p>Doğru ve yanlışlarını gir, netini biz hesaplayalım. 3 yanlış 1 doğruyu götürür.</p></div>
+    <div class="kart">
+      <div class="form-grup">
+        <label for="dTarih">Tarih</label>
+        <input class="girdi" type="date" id="dTarih">
+      </div>
+      <div id="dDersler"></div>
+      <div class="form-grup">
+        <label>Hangi konulardan yanlış yaptın? <small>(işaretlediklerin programına ekstra tekrar olarak eklenir)</small></label>
+        <div id="dKonular"></div>
+      </div>
+      <div class="toplam-net">Toplam net: <strong id="dToplam">0</strong></div>
+      <label class="konu-listesi"><label><input type="checkbox" id="dGuncelle" checked> Programımı bu netlere göre güncelle</label></label>
+      <button type="button" class="btn btn-birincil" id="dKaydet">Denemeyi kaydet</button>
+    </div>
+    <div class="kart">
+      <h2>Geçmiş denemeler</h2>
+      <div id="dListe"></div>
+    </div>
+  </section>
+
+  <!-- PLANLAR -->
+  <section class="ekran" data-ekran="planlar" hidden>
+    <div class="bolum-basligi"><h1>Planlar</h1><p id="plDurum"></p></div>
+    <div class="plan-kartlari">
+      <div class="kart plan-karti">
+        <div class="ders-etiketi">⭐ Pro</div>
+        <div class="plan-fiyat" id="plProFiyat"></div><div class="gorev-meta" id="plProSezon"></div>
+        <ul><li>Sınava kadar tam takvim</li><li>Alt konular ve adım adım çalışma rehberi</li><li>Saatli günlük plan</li><li>Sınırsız deneme ve net grafiği</li><li>Yanlış konulara otomatik tekrar</li><li>Fotoğraflı yanlış defteri</li><li>Haftalık program yazdırma</li></ul>
+        <div class="al-butonlari"><a class="btn btn-ikincil" id="plProAl" target="_blank" rel="noopener">Aylık · 79 TL</a><a class="btn btn-birincil" id="plProSezonAl" target="_blank" rel="noopener">Sınava kadar · 349 TL</a></div>
+      </div>
+      <div class="kart plan-karti one-cikan">
+        <div class="ders-etiketi">👑 Pro Max · en kapsamlı</div>
+        <div class="plan-fiyat" id="plMaxFiyat"></div><div class="gorev-meta" id="plMaxSezon"></div>
+        <ul><li>Pro'daki her şey</li><li>Haftalık veli raporu (WhatsApp)</li><li>Zayıf konu haritası</li><li>Yeni özelliklere ilk erişim</li></ul>
+        <div class="al-butonlari"><a class="btn btn-ikincil" id="plMaxAl" target="_blank" rel="noopener">Aylık · 149 TL</a><a class="btn btn-birincil" id="plMaxSezonAl" target="_blank" rel="noopener">Sınava kadar · 599 TL</a></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Aktivasyon kodun var mı?</h2>
+      <p>Satın aldıktan sonra e-postana gelen kodu buraya yapıştır.</p>
+      <div class="buton-satiri"><input class="girdi" id="plKod" placeholder="LGS-..." autocomplete="off" spellcheck="false"><button type="button" class="btn btn-birincil" id="plKodBtn">Etkinleştir</button></div>
+    </div>
+    <div class="kart"><h2>Karşılaştır</h2><div class="tablo-kap"><table class="plan-tablo" id="plTablo"></table></div></div>
+  </section>
+
+  <!-- AYARLAR -->
+  <section class="ekran" data-ekran="ayarlar" hidden>
+    <div class="bolum-basligi"><h1>Ayarlar</h1></div>
+    <div class="kart">
+      <h2>Üyeliğim</h2>
+      <p id="aUyelik">Planlar ve aktivasyon kodu</p>
+      <button type="button" class="btn btn-birincil" id="aPlanlar">Planları gör</button>
+    </div>
+    <div class="kart">
+      <h2>Programım</h2>
+      <p id="aBilgi"></p>
+      <button type="button" class="btn btn-ikincil" id="aDuzenle">Bilgilerimi düzenle</button>
+    </div>
+    <div class="kart">
+      <h2>Yazdır</h2>
+      <p>Haftalık programını A4 olarak yazdır ve masana as.</p>
+      <div class="buton-satiri">
+        <select class="girdi" id="aHafta"></select>
+        <button type="button" class="btn btn-birincil" id="aYazdir">Yazdır</button>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Yedekleme</h2>
+      <div class="buton-satiri">
+        <button type="button" class="btn btn-ikincil" id="aIndir">Yedeği indir</button>
+        <label class="btn btn-ikincil">Yedek yükle<input type="file" id="aYukle" accept="application/json" hidden></label>
+      </div>
+      <button type="button" class="btn btn-tehlike" id="aSifirla">Tüm verileri sıfırla</button>
+    </div>
+    <p class="alt-not">Program MEB 8. sınıf öğretim programı ve LGS soru dağılımına göre otomatik oluşturulur. LGS Programım bağımsız bir uygulamadır, MEB ile resmî bağlantısı yoktur. <a href="gizlilik.html">Gizlilik politikası</a></p>
+  </section>
+
+  <div class="yazdirma-alani" id="yazdirmaAlani"></div>
+  <div class="bildirim" id="bildirim"></div>
+</main>
+
+<nav class="sekme-cubugu" id="sekmeler" hidden>
+  <button class="sekme" data-git="bugun"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Bugün</span></button>
+  <button class="sekme" data-git="takvim"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Takvim</span></button>
+  <button class="sekme" data-git="ilerleme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>İlerleme</span></button>
+  <button class="sekme" data-git="deneme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 3h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg><span>Deneme</span></button>
+  <button class="sekme" data-git="ayarlar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ayarlar</span></button>
+</nav>
+
+<script src="lgs-veri.js"></script>
+<script src="plan.js"></script>
+<script src="lisans.js"></script>
+<script src="ek.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
